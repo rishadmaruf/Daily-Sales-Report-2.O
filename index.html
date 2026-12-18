@@ -154,9 +154,12 @@ const EMPLOYEES=JSON.parse($('employees').textContent);
 const FIREBASE_API_KEY='AIzaSyCk2sK1PJ_xoBgL1EKN7NGk6kyTvmXj-qQ';
 const LOGIN_URL='https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+FIREBASE_API_KEY;
 const ORDERS_URL='https://api.nuport.io/sales-orders';
+const PAGE_SIZE=100;
+const FETCH_CONCURRENCY=4;
 const TZ_OFFSET_MIN=360;
 const REASONS=['Blank customer','No Response','Price High','Fake page Issue','Aftersale','Pore nibo'];
 let session=null, latest=null, requestSequence=0;
+const ordersCache=new Map();
 const pad=n=>String(n).padStart(2,'0');
 const fmt=n=>Number.isFinite(n)?(Math.round(n*100)/100).toString():'0';
 const dateToday=()=>{const d=new Date(Date.now()+TZ_OFFSET_MIN*60000);return d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate())};
@@ -206,21 +209,42 @@ function shiftRange(){
 }
 function localLabel(d){return `${pad(d.getUTCDate())} ${d.toLocaleString('en-US',{month:'short',timeZone:'UTC'})} ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}`;}
 function normStatus(raw){let s=String(raw||'UNKNOWN').toUpperCase().replace(/[\s-]+/g,'_');return ({CANCELED:'CANCELLED',HOLD:'ON_HOLD',ONHOLD:'ON_HOLD'})[s]||s;}
-async function fetchShiftOrders(range,seq){
- let all=[],page=0,total=Infinity;
- while(all.length<total&&page<100){
-  if(seq!==requestSequence)throw new Error('REQUEST_SUPERSEDED');
-  if(Date.now()>session.expiresAt)throw new Error('SESSION_EXPIRED');
-  const p=new URLSearchParams({page:String(page),pageSize:'50',searchTerm:'',creationFromDate:range.from,creationToDate:range.to,salesOrderItems:'false',showSameDistributorOrders:'false',includeCompany:'false'});
-  const res=await fetch(ORDERS_URL+'?'+p.toString(),{headers:{Accept:'application/json, text/plain, */*',Authorization:session.idToken}});
-  if(res.status===401||res.status===403)throw new Error('SESSION_EXPIRED');
-  if(!res.ok)throw new Error('API_'+res.status);
-  const body=await res.json(),rows=Array.isArray(body.results)?body.results:[];
-  total=Number.isFinite(Number(body.count))?Number(body.count):all.length+rows.length;
-  all=all.concat(rows);if(rows.length===0||rows.length<50)break;page++;
+async function fetchOrdersPage(range,page,seq){
+ if(seq!==requestSequence)throw new Error('REQUEST_SUPERSEDED');
+ if(Date.now()>session.expiresAt)throw new Error('SESSION_EXPIRED');
+ const p=new URLSearchParams({page:String(page),pageSize:String(PAGE_SIZE),searchTerm:'',creationFromDate:range.from,creationToDate:range.to,salesOrderItems:'false',showSameDistributorOrders:'false',includeCompany:'false'});
+ const res=await fetch(ORDERS_URL+'?'+p.toString(),{headers:{Accept:'application/json, text/plain, */*',Authorization:session.idToken}});
+ if(res.status===401||res.status===403)throw new Error('SESSION_EXPIRED');
+ if(!res.ok)throw new Error('API_'+res.status);
+ const body=await res.json();
+ const rows=Array.isArray(body.results)?body.results:[];
+ const count=Number.isFinite(Number(body.count))?Number(body.count):rows.length;
+ return {rows,count};
+}
+async function fetchShiftOrders(range,seq,forceRefresh=false){
+ const cacheKey=session.localId+'|'+range.from+'|'+range.to;
+ if(!forceRefresh&&ordersCache.has(cacheKey))return ordersCache.get(cacheKey);
+ const first=await fetchOrdersPage(range,0,seq);
+ const totalPages=Math.ceil(first.count/PAGE_SIZE);
+ if(totalPages>100)throw new Error('Nuport returned too many pages to safely calculate this shift. Narrow the time window or contact support.');
+ const pages=new Array(totalPages);
+ pages[0]=first.rows;
+ let nextPage=1;
+ async function worker(){
+  while(nextPage<totalPages){
+   if(seq!==requestSequence)throw new Error('REQUEST_SUPERSEDED');
+   const page=nextPage++;
+   const {rows}=await fetchOrdersPage(range,page,seq);
+   pages[page]=rows;
+  }
  }
- if(page>=100&&all.length<total)throw new Error('Nuport returned too many pages to safely calculate this shift. Narrow the time window or contact support.');
- return all.filter(o=>o.authorId===session.localId);
+ if(totalPages>1){
+  const workers=Array.from({length:Math.min(FETCH_CONCURRENCY,totalPages-1)},worker);
+  await Promise.all(workers);
+ }
+ const filtered=pages.flat().filter(o=>o&&o.authorId===session.localId);
+ ordersCache.set(cacheKey,filtered);
+ return filtered;
 }
 function countStatuses(orders){const c={};orders.forEach(o=>{const s=normStatus(o.status);c[s]=(c[s]||0)+1;});const lead=orders.length,requested=c.REQUESTED||0,onHold=c.ON_HOLD||0,cancelled=c.CANCELLED||0;const hold=requested+onHold;const approved=Math.max(0,lead-hold-cancelled);return {lead,requested,onHold,cancelled,hold,approved,other:Object.keys(c).filter(k=>!['REQUESTED','ON_HOLD','CANCELLED'].includes(k)).map(k=>[k,c[k]])};}
 function setBusy(on){$('refreshBtn').disabled=on;$('generateBtn').disabled=on;$('refreshBtn').innerHTML=on?'<span class="loading"><i class="dot"></i> Fetching…</span>':'↻ Refresh data';}
@@ -233,13 +257,13 @@ function resetFetchedValues(){
  $('reportText').textContent='Waiting for the latest shift data…';
 }
 function showCounts(c,range){$('leadCount').textContent=c.lead;$('salesCount').textContent=c.approved;$('holdCount').textContent=c.hold;['leadCount','salesCount','holdCount'].forEach(id=>$(id).classList.remove('fetching'));}
-async function loadData(){if(!session)return;const seq=++requestSequence;latest=null;setBusy(true);resetFetchedValues();setFetchState('loading');setError('dataError','');try{const range=shiftRange();const orders=await fetchShiftOrders(range,seq);if(seq!==requestSequence)return;latest={range,orders,counts:countStatuses(orders)};showCounts(latest.counts,range);buildReport();setFetchState('success');}catch(e){if(e.message==='REQUEST_SUPERSEDED')return;if(e.message==='SESSION_EXPIRED'){logout('Your session expired. Please sign in again.');return;}setFetchState('error');setError('dataError',friendly(e.message));}finally{if(seq===requestSequence)setBusy(false);}}
-function buildReport(){if(!latest||!session)return;const c=latest.counts,target=Number($('target').value),duty=Number($('duration').value);const selected=[...document.querySelectorAll('#reasons input:checked')].map(x=>x.value);const extra=$('customReason').value.trim();if(extra)selected.push(extra);const date=$('dutyDate').value.split('-').reverse().join('-');const report=[`Date: ${date}`,`Employee ID: ${session.employee.eid}`,`Agent Name: ${session.employee.name}`,`TL Name: ${session.employee.tl}`,`Lead Count: ${c.lead}`,`Sales Target: ${target}`,`Total Sales: ${c.approved} (Hold: ${c.hold})`,`Duty Hour: ${duty}`,`Duty Start: ${$('startTime').selectedOptions[0].textContent}`,`Interval wise sale: ${fmt(c.approved/duty)}`,`Achievement: ${fmt(c.approved/target*100)}%`,`Reason: ${selected.join(', ')}`].join('\n');$('reportText').textContent=report;$('intervalStat').textContent=fmt(c.approved/duty);$('achievementStat').textContent=fmt(c.approved/target*100)+'%';}
-function logout(message=''){requestSequence++;session=null;latest=null;$('password').value='';setError('loginError',message);showApp(false);setBusy(false);}
+async function loadData(forceRefresh=false){if(!session)return;const seq=++requestSequence;latest=null;setBusy(true);resetFetchedValues();setFetchState('loading');setError('dataError','');try{const range=shiftRange();const orders=await fetchShiftOrders(range,seq,forceRefresh);if(seq!==requestSequence)return;latest={range,orders,counts:countStatuses(orders)};showCounts(latest.counts,range);buildReport();setFetchState('success');}catch(e){if(e.message==='REQUEST_SUPERSEDED')return;if(e.message==='SESSION_EXPIRED'){logout('Your session expired. Please sign in again.');return;}setFetchState('error');setError('dataError',friendly(e.message));}finally{if(seq===requestSequence)setBusy(false);}}
+function buildReport(){if(!latest||!session)return;const c=latest.counts,target=Number($('target').value),duty=Number($('duration').value);const selected=[...document.querySelectorAll('#reasons input:checked')].map(x=>x.value);const extra=$('customReason').value.trim();if(extra)selected.push(extra);const date=$('dutyDate').value.split('-').reverse().join('-');const report=[`Date: ${date}`,`Employee ID: ${session.employee.eid}`,`Agent Name: ${session.employee.name}`,`TL Name: ${session.employee.tl}`,`Lead Count: ${c.lead}`,`Sales Target: ${target}`,`Total Sales: ${c.approved} (Hold: ${c.hold})`,`Duty Hour: ${duty}`,`Interval wise sale: ${fmt(c.approved/duty)}`,`Achievement: ${fmt(c.approved/target*100)}%`,`Reason: ${selected.join(', ')}`].join('\n');$('reportText').textContent=report;$('intervalStat').textContent=fmt(c.approved/duty);$('achievementStat').textContent=fmt(c.approved/target*100)+'%';}
+function logout(message=''){requestSequence++;session=null;latest=null;ordersCache.clear();$('password').value='';setError('loginError',message);showApp(false);setBusy(false);}
 $('loginForm').addEventListener('submit',async e=>{e.preventDefault();setError('loginError','');$('loginBtn').disabled=true;$('loginBtn').textContent='Signing in…';try{const loginEmail=$('email').value.trim(),loginPassword=$('password').value;session=await signIn(loginEmail,loginPassword);await offerSaveLogin(loginEmail,loginPassword,session.displayName);const emp=session.employee;$('userName').textContent=emp.name;$('userMeta').textContent='Employee ID '+emp.eid+' · '+emp.tl;$('employeeId').textContent=emp.eid;$('teamLeader').textContent=emp.tl;$('avatar').textContent=emp.name.split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase();$('dutyDate').value=dateToday();showApp(true);await loadData();}catch(err){session=null;setError('loginError',friendly(err.message));}finally{$('loginBtn').disabled=false;$('loginBtn').textContent='Sign in to Nuport';}});
-$('logoutBtn').addEventListener('click',()=>logout());$('refreshBtn').addEventListener('click',loadData);
-['dutyDate','startTime','duration'].forEach(id=>$(id).addEventListener('change',loadData));$('target').addEventListener('change',buildReport);$('customReason').addEventListener('input',buildReport);
-$('generateBtn').addEventListener('click',()=>{if(!latest){loadData();return;}buildReport();setError('dataError','Report generated from the latest Nuport data.');});
+$('logoutBtn').addEventListener('click',()=>logout());$('refreshBtn').addEventListener('click',()=>loadData(true));
+['dutyDate','startTime','duration'].forEach(id=>$(id).addEventListener('change',()=>loadData(false)));$('target').addEventListener('change',buildReport);$('customReason').addEventListener('input',buildReport);
+$('generateBtn').addEventListener('click',()=>{if(!latest){loadData(false);return;}buildReport();setError('dataError','Report generated from the latest Nuport data.');});
 $('copyBtn').addEventListener('click',async()=>{const t=$('reportText').textContent;if(!latest||!t.startsWith('Date:')){setError('dataError','Fetch the shift data and generate the report first.');return;}try{await navigator.clipboard.writeText(t);$('copyBtn').textContent='Copied!';setTimeout(()=>$('copyBtn').textContent='Copy report',1500);}catch(e){const r=document.createRange();r.selectNodeContents($('reportText'));const s=getSelection();s.removeAllRanges();s.addRange(r);setError('dataError','Clipboard access was blocked. Report text selected; press Ctrl+C.');}});
 $('clearBtn').addEventListener('click',()=>{$('customReason').value='';document.querySelectorAll('#reasons input').forEach(x=>x.checked=false);$('target').value='25';if(latest)buildReport();else{$('reportText').textContent='Your generated report will appear here.';$('intervalStat').textContent='—';$('achievementStat').textContent='—';}});
 $('reasons').innerHTML=REASONS.map((r,i)=>`<input type="checkbox" id="rs${i}" value="${esc(r)}"><label for="rs${i}">${esc(r)}</label>`).join('');
