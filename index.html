@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111827"><title>Nuport · Daily Sales Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script id="employees" type="application/json">
+[
+  {"name": "Md Mehedi Hasan", "eid": "2739", "tl": "Ahsan Ahmed Saiket"},
+  {"name": "Rishad Maruf", "eid": "2741", "tl": "Ahsan Ahmed Saiket"},
+  {"name": "Abdulla Al Mamun", "eid": "2753", "tl": "Joseph K Gomes"},
+  {"name": "Abdullah Al Hasnat", "eid": "2750", "tl": "Md Naeem"},
+  {"name": "Abir Hasan", "eid": "2331", "tl": "Md Naeem"},
+  {"name": "Abu Toiyob", "eid": "2304", "tl": "Joseph K Gomes"},
+  {"name": "Ahsan Habib Akash", "eid": "2495", "tl": "Joseph K Gomes"},
+  {"name": "Asif Al Latif", "eid": "2754", "tl": "Joseph K Gomes"},
+  {"name": "Imran Hossain Jubraj", "eid": "2616", "tl": "Md Naeem"},
+  {"name": "Istiak Ahmed Siam", "eid": "2762", "tl": "Md Naeem"},
+  {"name": "Kawsar Ahmed Tuhin", "eid": "1959", "tl": "Joseph K Gomes"},
+  {"name": "Md Abdullah Al Mamun", "eid": "2744", "tl": "Md Naeem"},
+  {"name": "Md Atikur Rahman", "eid": "2332", "tl": "Ahsan Ahmed Saiket"},
+  {"name": "Md Kamrul Hasan", "eid": "2300", "tl": "Md Naeem"},
+  {"name": "Md Mohiuddin Ahmed Riad", "eid": "2502", "tl": "Md Naeem"},
+  {"name": "Md Reazul Islam", "eid": "2761", "tl": "Joseph K Gomes"},
+  {"name": "Md Tamim Rana", "eid": "1856", "tl": "Ahsan Ahmed Saiket"},
+  {"name": "Md Wajid Hossain", "eid": "2617", "tl": "Md Naeem"},
+  {"name": "Md. Mehedi Hasan", "eid": "2494", "tl": "Md Naeem"},
+  {"name": "MD. Nadimul Haque", "eid": "1927", "tl": "Md Naeem"},
+  {"name": "Md. Raihan Sobhan Raj", "eid": "2745", "tl": "Ahsan Ahmed Saiket"},
+  {"name": "MD. Sajedur Hossain", "eid": "11024", "tl": "OJT"},
+  {"name": "Md. Waheed Hassan Sayed", "eid": "11020", "tl": "OJT"},
+  {"name": "Milon Miah", "eid": "2550", "tl": "Ahsan Ahmed Saiket"},
+  {"name": "Mohammad Fozla Rabbi", "eid": "2749", "tl": "Joseph K Gomes"},
+  {"name": "Mst. Habiba Akter", "eid": "2555", "tl": "Md Naeem"},
+  {"name": "Mst. Shila Khatun", "eid": "1843", "tl": "Ahsan Ahmed Saiket"},
+  {"name": "Ranjida Hossan Mohona", "eid": "2333", "tl": "Ahsan Ahmed Saiket"},
+  {"name": "S N Shohardo", "eid": "2738", "tl": "Ahsan Ahmed Saiket"},
+  {"name": "Sadia Aktar", "eid": "2626", "tl": "Ahsan Ahmed Saiket"},
+  {"name": "Sajida Khatun Keya", "eid": "2556", "tl": "Joseph K Gomes"},
+  {"name": "Simon Khan", "eid": "2743", "tl": "Joseph K Gomes"},
+  {"name": "Sourov Roy", "eid": "2621", "tl": "Ahsan Ahmed Saiket"},
+  {"name": "Taufiqul Islam", "eid": "11003", "tl": "OJT"}
+]
+</script>
+<style>
+:root{color-scheme:light;--bg:#f4f6fb;--panel:#fff;--ink:#172033;--muted:#69758b;--line:#e4e8f0;--brand:#4f46e5;--brand2:#4338ca;--soft:#eef2ff;--good:#0f9f6e;--goodbg:#e9f8f1;--bad:#c2413b;--shadow:0 16px 44px rgba(25,38,70,.08)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#e9edff 0,transparent 35%),var(--bg);font-family:Inter,system-ui,sans-serif;color:var(--ink);min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1120px;margin:auto;padding:28px 20px 42px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#6366f1,#3730a3);display:grid;place-items:center;color:#fff;font-weight:800;box-shadow:0 8px 18px #4f46e544}.brand h1{font-size:18px;margin:0;font-weight:800;letter-spacing:-.5px}.brand p{margin:3px 0 0;color:var(--muted);font-size:12px}.pill{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;color:var(--muted);font-size:12px;font-weight:600}.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}.login-wrap{max-width:440px;margin:7vh auto}.login{padding:34px}.eyebrow{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--brand);font-weight:800}.login h2{font-size:25px;letter-spacing:-.8px;margin:9px 0 7px}.muted{color:var(--muted)}.login .muted{font-size:13px;line-height:1.6;margin:0 0 25px}.field{margin:0 0 17px}.field label{display:block;font-size:12px;font-weight:700;color:#4c5870;margin:0 0 7px}.field input,.field select{width:100%;height:46px;border:1px solid var(--line);border-radius:11px;background:#fff;padding:0 13px;color:var(--ink);outline:none}.field input:focus,.field select:focus{border-color:#818cf8;box-shadow:0 0 0 3px #6366f11c}.btn{border:0;border-radius:11px;padding:12px 17px;font-size:13px;font-weight:700;transition:.15s}.btn:disabled{opacity:.55;cursor:wait}.primary{background:var(--brand);color:#fff;box-shadow:0 7px 16px #4f46e533}.primary:hover{background:var(--brand2)}.secondary{background:#fff;border:1px solid var(--line);color:#44506a}.wide{width:100%}.error{color:var(--bad);font-size:12px;line-height:1.5;min-height:18px;margin-top:12px}.hidden{display:none!important}.userbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 19px;margin-bottom:17px}.useridentity{display:flex;align-items:center;gap:12px;min-width:0}.avatar{width:39px;height:39px;border-radius:12px;background:var(--soft);color:var(--brand);display:grid;place-items:center;font-weight:800}.useridentity strong{display:block;font-size:13px}.useridentity small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.useractions{display:flex;align-items:center;gap:8px}.content{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);gap:17px;align-items:start}.card{padding:22px}.cardhead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:20px}.cardhead h2{font-size:16px;margin:0;letter-spacing:-.3px}.cardhead p{font-size:11px;color:var(--muted);margin:5px 0 0}.section-label{font-size:11px;font-weight:800;letter-spacing:.9px;color:#8791a5;text-transform:uppercase;margin:22px 0 12px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:13px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.field.compact{margin-bottom:0}.field.compact label{font-size:11px}.field.compact input,.field.compact select{height:43px;font-size:13px}.employee-strip{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#f8f9fd;border:1px solid var(--line);padding:13px;border-radius:12px;margin-bottom:4px}.employee-strip small{display:block;color:var(--muted);font-size:10px;margin-bottom:4px}.employee-strip strong{font-size:12px}.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:16px 0}.stat{padding:13px 12px;border:1px solid var(--line);border-radius:13px;background:#fbfcff}.stat small{display:block;font-size:10px;color:var(--muted);font-weight:600}.stat strong{display:block;font-size:26px;letter-spacing:-1px;margin-top:4px}.stat.lead{background:#f0f3ff;border-color:#dce3ff}.stat.sales{background:var(--goodbg);border-color:#d3f0e2}.stat.hold{background:#fff8e9;border-color:#f5e7c6}.statusline{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #f0f2f6;font-size:11px}.statusline:last-child{border:0}.statusline span{color:var(--muted)}.statusline b{font-variant-numeric:tabular-nums}.statusbox{border-top:1px solid var(--line);padding-top:12px;margin-top:13px}.actions{display:flex;gap:9px;margin-top:20px}.actions .btn{flex:1}.reportcard{position:sticky;top:18px}.reportstats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:13px}.reportstat{background:#f7f8ff;border:1px solid #e7eaff;border-radius:12px;padding:12px}.reportstat small{display:block;color:var(--muted);font-size:10px}.reportstat strong{font-size:21px;display:block;margin-top:3px}.reporttext{background:#f8f9fc;border:1px solid var(--line);border-radius:13px;padding:16px;min-height:280px;white-space:pre-wrap;word-break:break-word;font:12px/1.85 ui-monospace,SFMono-Regular,Consolas,monospace;color:#35415a}.footnote{font-size:10px;color:#8993a6;line-height:1.6;margin-top:12px}.loading{display:inline-flex;align-items:center;gap:7px}.dot{width:7px;height:7px;border-radius:50%;background:currentColor;animation:pulse 1s infinite alternate}@keyframes pulse{to{opacity:.25}}.tag{font-size:10px;font-weight:700;padding:5px 8px;border-radius:99px;background:var(--goodbg);color:var(--good)}
+@media(max-width:800px){.content{grid-template-columns:1fr}.reportcard{position:static}.shell{padding:18px 13px 30px}.card{padding:18px}.login-wrap{margin:5vh auto}.login{padding:26px}}@media(max-width:470px){.topbar{margin-bottom:18px}.pill{display:none}.grid2{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:repeat(3,1fr);gap:7px}.stat{padding:11px 8px}.stat strong{font-size:23px}.userbar{align-items:flex-start;padding:13px}.useractions .btn{padding:9px 10px;font-size:11px}.actions{flex-direction:column}.reporttext{min-height:240px}}
+
+/* Compact workspace refinements */
+.shell{max-width:980px;padding:14px 16px 24px}
+.topbar{margin-bottom:12px}
+.logo{width:36px;height:36px;border-radius:11px}
+.panel{border-radius:15px}
+.login-wrap{max-width:370px;margin:3vh auto}
+.login{padding:24px}
+.login h2{font-size:22px;margin:6px 0}
+.login .muted{margin-bottom:17px;font-size:12px}
+.field{margin-bottom:12px}
+.field label{margin-bottom:5px}
+.field input,.field select{height:41px;border-radius:9px}
+.userbar{padding:10px 13px;margin-bottom:11px}
+.avatar{width:34px;height:34px;border-radius:10px}
+.content{grid-template-columns:minmax(0,1.08fr) minmax(300px,.92fr);gap:12px}
+.card{padding:15px}
+.cardhead{margin-bottom:12px}
+.cardhead h2{font-size:15px}
+.section-label{margin:14px 0 7px;font-size:10px}
+.grid2{gap:9px}
+.field.compact input,.field.compact select{height:37px;font-size:12px;padding:0 10px}
+.employee-strip{padding:9px 11px;gap:8px;border-radius:10px}
+.employee-strip small{font-size:9px;margin-bottom:2px}
+.employee-strip strong{font-size:11px}
+.statgrid{gap:7px;margin:10px 0}
+.stat{padding:9px 10px;border-radius:10px}
+.stat small{font-size:9px}
+.stat strong{font-size:22px;margin-top:1px}
+.statusbox{padding-top:8px;margin-top:8px}
+.statusline{padding:5px 0;font-size:10px}
+.actions{gap:7px;margin-top:13px}
+.btn{padding:9px 13px;border-radius:9px;font-size:12px}
+.reportstats{gap:7px;margin-bottom:9px}
+.reportstat{padding:9px;border-radius:10px}
+.reportstat strong{font-size:19px}
+.reporttext{min-height:225px;padding:12px;font-size:11px;line-height:1.65;border-radius:10px}
+.reportcard{top:12px}
+.footnote{margin-top:8px;font-size:9px}
+.fetch-status{display:flex;align-items:center;gap:9px;margin:0 0 9px;padding:8px 10px;border:1px solid #cbd5ff;border-radius:9px;background:#f2f4ff;color:#4338ca;font-size:11px;font-weight:650}
+.fetch-status.done{border-color:#ccebdd;background:#effaf4;color:#08764f}
+.fetch-status.failed{border-color:#f2d0cc;background:#fff5f3;color:#a3342d}
+.spinner{width:14px;height:14px;flex:0 0 14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite}
+.fetch-status.done .spinner,.fetch-status.failed .spinner{display:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:800px){.shell{padding:12px 10px 22px}.content{grid-template-columns:1fr}.reportcard{position:static}.card{padding:14px}.login-wrap{margin:3vh auto}.login{padding:22px}}
+@media(max-width:470px){.topbar{margin-bottom:10px}.brand{gap:9px}.brand h1{font-size:16px}.brand p{font-size:10px}.userbar{padding:9px 10px}.useractions{gap:5px}.useractions .btn{padding:8px 9px}.grid2{gap:8px}.stat{padding:8px 6px}.stat strong{font-size:20px}.actions{flex-direction:row}.reporttext{min-height:200px}}
+
+.reason-chips{display:flex;flex-wrap:wrap;gap:7px}
+.reason-chips input{position:absolute;opacity:0;pointer-events:none}
+.reason-chips label{font-weight:500;padding:7px 12px;min-height:0;border-radius:999px;font-size:11px;white-space:nowrap;border:1px solid #e4e8f0;background:#fff;cursor:pointer}
+.reason-chips input:checked+label{background:#eef2ff;color:#4f46e5;border-color:#4f46e5;font-weight:600}
+.mini-spinner{display:inline-block;width:11px;height:11px;vertical-align:-1px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite}
+.stat strong.fetching{font-size:12px;font-weight:600}
+@media(max-width:380px){.reason-chips label{padding:6px 10px;font-size:10px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="topbar"><div class="brand"><div class="logo">NR</div><div><h1>Nuport Report</h1><p>Daily sales performance workspace</p></div></div><div class="pill">BANGLADESH TIME · UTC+6</div></header>
+<section id="loginView" class="login-wrap panel login">
+  <div class="eyebrow">Secure workspace</div><h2>Welcome back</h2><p class="muted">Sign in with your Nuport account. Your employee profile and team leader will be detected automatically.</p>
+  <form id="loginForm" autocomplete="on" method="post">
+    <div class="field"><label for="email">Nuport email</label><input id="email" name="username" type="email" autocomplete="username" spellcheck="false" placeholder="you@company.com" required></div>
+    <div class="field"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required></div>
+    <button id="loginBtn" class="btn primary wide" type="submit">Sign in to Nuport</button><div id="loginError" class="error" role="alert"></div>
+  </form>
+  <p class="footnote">Authentication is handled by Nuport. Your browser can offer to save your login details for next time.</p>
+</section>
+<section id="appView" class="hidden">
+  <div class="userbar panel"><div class="useridentity"><div class="avatar" id="avatar">U</div><div><strong id="userName">—</strong><small id="userMeta">—</small></div></div><div class="useractions"><span class="tag">Connected</span><button id="logoutBtn" class="btn secondary" type="button">Sign out</button></div></div>
+  <div class="content">
+    <section class="panel card">
+      <div class="cardhead"><div><h2>Shift details</h2><p>Choose your duty window to calculate the report automatically.</p></div><span class="tag">Live data</span></div>
+      <div class="employee-strip"><div><small>EMPLOYEE ID</small><strong id="employeeId">—</strong></div><div><small>TEAM LEADER</small><strong id="teamLeader">—</strong></div></div>
+      <div class="section-label">Duty schedule</div>
+      <div class="grid2">
+        <div class="field compact"><label for="dutyDate">Duty date</label><input id="dutyDate" type="date" required></div>
+        <div class="field compact"><label for="startTime">Duty start time</label><select id="startTime"></select></div>
+        <div class="field compact"><label for="duration">Duty duration</label><select id="duration"><option value="6">6 hours</option><option value="8">8 hours</option><option value="9" selected>9 hours</option></select></div>
+        <div class="field compact"><label for="target">Sales target</label><select id="target"><option>20</option><option selected>25</option><option>30</option><option>35</option><option>40</option><option>45</option><option>50</option></select></div>
+      </div>
+      <div class="section-label">Automatic performance summary</div>
+      <div class="statgrid"><div class="stat lead"><small>LEADS CREATED</small><strong id="leadCount">—</strong></div><div class="stat sales"><small>APPROVED / SALES</small><strong id="salesCount">—</strong></div><div class="stat hold"><small>HOLD TOTAL</small><strong id="holdCount">—</strong></div></div>
+      <div class="section-label">Reason</div>
+      <div class="field compact"><div id="reasons" class="reason-chips"></div><input id="customReason" type="text" placeholder="Custom reason (optional)" aria-label="Custom reason" style="margin-top:10px"></div>
+      <div id="dataError" class="error" role="alert"></div>
+      <div class="actions"><button id="refreshBtn" class="btn secondary" type="button">↻ Refresh data</button><button id="generateBtn" class="btn primary" type="button">Generate report</button></div>
+      <p class="footnote">Counts are fetched from Nuport sales orders created by the signed-in employee within the selected shift window. Times are interpreted as Bangladesh local time.</p>
+    </section>
+    <aside class="panel card reportcard">
+      <div class="cardhead"><div><h2>Daily sales report</h2><p>Ready to copy and share with your team leader.</p></div></div>
+      <div class="reportstats"><div class="reportstat"><small>INTERVAL WISE SALE</small><strong id="intervalStat">—</strong></div><div class="reportstat"><small>ACHIEVEMENT</small><strong id="achievementStat">—</strong></div></div>
+      <pre id="reportText" class="reporttext">Your generated report will appear here.</pre>
+      <div class="actions"><button id="copyBtn" class="btn primary" type="button">Copy report</button><button id="clearBtn" class="btn secondary" type="button">Reset</button></div>
+      <p class="footnote">Approved / Sales = Leads − Requested − On hold − Cancelled.</p>
+    </aside>
+  </div>
+</section>
+</div>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const EMPLOYEES=JSON.parse($('employees').textContent);
+const FIREBASE_API_KEY='AIzaSyCk2sK1PJ_xoBgL1EKN7NGk6kyTvmXj-qQ';
+const LOGIN_URL='https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+FIREBASE_API_KEY;
+const ORDERS_URL='https://api.nuport.io/sales-orders';
+const TZ_OFFSET_MIN=360;
+const REASONS=['Blank customer','No Response','Price High','Fake page Issue','Aftersale','Pore nibo'];
+let session=null, latest=null, requestSequence=0;
+const pad=n=>String(n).padStart(2,'0');
+const fmt=n=>Number.isFinite(n)?(Math.round(n*100)/100).toString():'0';
+const dateToday=()=>{const d=new Date(Date.now()+TZ_OFFSET_MIN*60000);return d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate())};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function setError(id,msg){$(id).textContent=msg||''}
+function showApp(on){$('loginView').classList.toggle('hidden',on);$('appView').classList.toggle('hidden',!on)}
+function friendly(code){
+ if(/INVALID_LOGIN_CREDENTIALS|INVALID_PASSWORD|EMAIL_NOT_FOUND|USER_DISABLED/.test(code))return 'Email or password is incorrect, or the account is disabled.';
+ if(/TOO_MANY_ATTEMPTS/.test(code))return 'Too many sign-in attempts. Wait a few minutes and try again.';
+ if(code==='Failed to fetch')return 'Could not reach Nuport. Check your internet connection and whether this page is running from an allowed origin.';
+ if(code==='SESSION_EXPIRED')return 'Your Nuport session expired. Please sign in again.';
+ if(code.startsWith('API_'))return 'Nuport API returned '+code.replace('API_','HTTP ')+'. Try refreshing.';
+ return code;
+}
+async function signIn(email,password){
+ const res=await fetch(LOGIN_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password,returnSecureToken:true,clientType:'CLIENT_TYPE_WEB'})});
+ const data=await res.json().catch(()=>({}));
+ if(!res.ok)throw new Error(data?.error?.message||'LOGIN_FAILED');
+ const displayName=data.displayName||data.email||'';
+ const eidMatch=displayName.match(/^\s*(\d+)\s*,/);
+ if(!eidMatch)throw new Error('Could not read the employee ID from your Nuport profile name.');
+ const employee=EMPLOYEES.find(e=>String(e.eid)===eidMatch[1]);
+ if(!employee)throw new Error('Employee ID '+eidMatch[1]+' was not found in the employee list. Please update the employee JSON list.');
+ return {idToken:data.idToken,localId:data.localId,displayName,expiresAt:Date.now()+(Number(data.expiresIn||3600)-90)*1000,employee};
+}
+// Ask the browser's password manager to save the successful Nuport login.
+// Credentials are handed to the browser only; this app does not store them locally.
+async function offerSaveLogin(email,password,displayName){
+ try{
+  if(window.PasswordCredential && navigator.credentials && navigator.credentials.store){
+   const credential=new PasswordCredential({id:email,password,name:displayName||email});
+   await navigator.credentials.store(credential);
+  }
+ }catch(err){
+  // Browser support or password-manager policy may prevent a save prompt.
+  console.debug('Browser password manager did not accept the credential.',err);
+ }
+}
+function makeTimeOptions(){let out='';for(let m=0;m<1440;m+=15){let h=Math.floor(m/60),min=m%60,ampm=h>=12?'PM':'AM',h12=h%12||12;out+=`<option value="${pad(h)}:${pad(min)}">${h12}:${pad(min)} ${ampm}</option>`;} $('startTime').innerHTML=out;$('startTime').value='00:00';}
+function shiftRange(){
+ const date=$('dutyDate').value,time=$('startTime').value,duration=Number($('duration').value);
+ if(!date||!time)throw new Error('Select the duty date and start time.');
+ const [y,mo,d]=date.split('-').map(Number),[hh,mm]=time.split(':').map(Number);
+ const start=Date.UTC(y,mo-1,d,hh,mm)-TZ_OFFSET_MIN*60000;
+ const end=start+24*3600000;
+ return {from:new Date(start).toISOString(),to:new Date(end).toISOString(),startLocal:new Date(start+TZ_OFFSET_MIN*60000),endLocal:new Date(end+TZ_OFFSET_MIN*60000)};
+}
+function localLabel(d){return `${pad(d.getUTCDate())} ${d.toLocaleString('en-US',{month:'short',timeZone:'UTC'})} ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}`;}
+function normStatus(raw){let s=String(raw||'UNKNOWN').toUpperCase().replace(/[\s-]+/g,'_');return ({CANCELED:'CANCELLED',HOLD:'ON_HOLD',ONHOLD:'ON_HOLD'})[s]||s;}
+async function fetchShiftOrders(range,seq){
+ let all=[],page=0,total=Infinity;
+ while(all.length<total&&page<100){
+  if(seq!==requestSequence)throw new Error('REQUEST_SUPERSEDED');
+  if(Date.now()>session.expiresAt)throw new Error('SESSION_EXPIRED');
+  const p=new URLSearchParams({page:String(page),pageSize:'50',searchTerm:'',creationFromDate:range.from,creationToDate:range.to,salesOrderItems:'false',showSameDistributorOrders:'false',includeCompany:'false'});
+  const res=await fetch(ORDERS_URL+'?'+p.toString(),{headers:{Accept:'application/json, text/plain, */*',Authorization:session.idToken}});
+  if(res.status===401||res.status===403)throw new Error('SESSION_EXPIRED');
+  if(!res.ok)throw new Error('API_'+res.status);
+  const body=await res.json(),rows=Array.isArray(body.results)?body.results:[];
+  total=Number.isFinite(Number(body.count))?Number(body.count):all.length+rows.length;
+  all=all.concat(rows);if(rows.length===0||rows.length<50)break;page++;
+ }
+ if(page>=100&&all.length<total)throw new Error('Nuport returned too many pages to safely calculate this shift. Narrow the time window or contact support.');
+ return all.filter(o=>o.authorId===session.localId);
+}
+function countStatuses(orders){const c={};orders.forEach(o=>{const s=normStatus(o.status);c[s]=(c[s]||0)+1;});const lead=orders.length,requested=c.REQUESTED||0,onHold=c.ON_HOLD||0,cancelled=c.CANCELLED||0;const hold=requested+onHold;const approved=Math.max(0,lead-hold-cancelled);return {lead,requested,onHold,cancelled,hold,approved,other:Object.keys(c).filter(k=>!['REQUESTED','ON_HOLD','CANCELLED'].includes(k)).map(k=>[k,c[k]])};}
+function setBusy(on){$('refreshBtn').disabled=on;$('generateBtn').disabled=on;$('refreshBtn').innerHTML=on?'<span class="loading"><i class="dot"></i> Fetching…</span>':'↻ Refresh data';}
+function setFetchState(state){
+ ['leadCount','salesCount','holdCount'].forEach(id=>{const el=$(id);el.classList.toggle('fetching',state==='loading');if(state==='loading')el.innerHTML='<span class="mini-spinner"></span> Fetching…';});
+}
+function resetFetchedValues(){
+ ['leadCount','salesCount','holdCount'].forEach(id=>{$(id).textContent='—';$(id).classList.remove('fetching');});
+ $('intervalStat').textContent='—';$('achievementStat').textContent='—';
+ $('reportText').textContent='Waiting for the latest shift data…';
+}
+function showCounts(c,range){$('leadCount').textContent=c.lead;$('salesCount').textContent=c.approved;$('holdCount').textContent=c.hold;['leadCount','salesCount','holdCount'].forEach(id=>$(id).classList.remove('fetching'));}
+async function loadData(){if(!session)return;const seq=++requestSequence;latest=null;setBusy(true);resetFetchedValues();setFetchState('loading');setError('dataError','');try{const range=shiftRange();const orders=await fetchShiftOrders(range,seq);if(seq!==requestSequence)return;latest={range,orders,counts:countStatuses(orders)};showCounts(latest.counts,range);buildReport();setFetchState('success');}catch(e){if(e.message==='REQUEST_SUPERSEDED')return;if(e.message==='SESSION_EXPIRED'){logout('Your session expired. Please sign in again.');return;}setFetchState('error');setError('dataError',friendly(e.message));}finally{if(seq===requestSequence)setBusy(false);}}
+function buildReport(){if(!latest||!session)return;const c=latest.counts,target=Number($('target').value),duty=Number($('duration').value);const selected=[...document.querySelectorAll('#reasons input:checked')].map(x=>x.value);const extra=$('customReason').value.trim();if(extra)selected.push(extra);const date=$('dutyDate').value.split('-').reverse().join('-');const report=[`Date: ${date}`,`Employee ID: ${session.employee.eid}`,`Agent Name: ${session.employee.name}`,`TL Name: ${session.employee.tl}`,`Lead Count: ${c.lead}`,`Sales Target: ${target}`,`Total Sales: ${c.approved} (Hold: ${c.hold})`,`Duty Hour: ${duty}`,`Duty Start: ${$('startTime').selectedOptions[0].textContent}`,`Interval wise sale: ${fmt(c.approved/duty)}`,`Achievement: ${fmt(c.approved/target*100)}%`,`Reason: ${selected.join(', ')}`].join('\n');$('reportText').textContent=report;$('intervalStat').textContent=fmt(c.approved/duty);$('achievementStat').textContent=fmt(c.approved/target*100)+'%';}
+function logout(message=''){requestSequence++;session=null;latest=null;$('password').value='';setError('loginError',message);showApp(false);setBusy(false);}
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();setError('loginError','');$('loginBtn').disabled=true;$('loginBtn').textContent='Signing in…';try{const loginEmail=$('email').value.trim(),loginPassword=$('password').value;session=await signIn(loginEmail,loginPassword);await offerSaveLogin(loginEmail,loginPassword,session.displayName);const emp=session.employee;$('userName').textContent=emp.name;$('userMeta').textContent='Employee ID '+emp.eid+' · '+emp.tl;$('employeeId').textContent=emp.eid;$('teamLeader').textContent=emp.tl;$('avatar').textContent=emp.name.split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase();$('dutyDate').value=dateToday();showApp(true);await loadData();}catch(err){session=null;setError('loginError',friendly(err.message));}finally{$('loginBtn').disabled=false;$('loginBtn').textContent='Sign in to Nuport';}});
+$('logoutBtn').addEventListener('click',()=>logout());$('refreshBtn').addEventListener('click',loadData);
+['dutyDate','startTime','duration'].forEach(id=>$(id).addEventListener('change',loadData));$('target').addEventListener('change',buildReport);$('customReason').addEventListener('input',buildReport);
+$('generateBtn').addEventListener('click',()=>{if(!latest){loadData();return;}buildReport();setError('dataError','Report generated from the latest Nuport data.');});
+$('copyBtn').addEventListener('click',async()=>{const t=$('reportText').textContent;if(!latest||!t.startsWith('Date:')){setError('dataError','Fetch the shift data and generate the report first.');return;}try{await navigator.clipboard.writeText(t);$('copyBtn').textContent='Copied!';setTimeout(()=>$('copyBtn').textContent='Copy report',1500);}catch(e){const r=document.createRange();r.selectNodeContents($('reportText'));const s=getSelection();s.removeAllRanges();s.addRange(r);setError('dataError','Clipboard access was blocked. Report text selected; press Ctrl+C.');}});
+$('clearBtn').addEventListener('click',()=>{$('customReason').value='';document.querySelectorAll('#reasons input').forEach(x=>x.checked=false);$('target').value='25';if(latest)buildReport();else{$('reportText').textContent='Your generated report will appear here.';$('intervalStat').textContent='—';$('achievementStat').textContent='—';}});
+$('reasons').innerHTML=REASONS.map((r,i)=>`<input type="checkbox" id="rs${i}" value="${esc(r)}"><label for="rs${i}">${esc(r)}</label>`).join('');
+makeTimeOptions();$('dutyDate').value=dateToday();
+})();
+</script>
+</body></html>
